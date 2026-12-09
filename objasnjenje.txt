@@ -1,0 +1,6 @@
+Express obrađuje rute redoslijedom kojim su definisane. Kada se parametrizovana ruta `/ponude/:id` 
+definiše prije specifične rute `/ponude/izvjestaj`, riječ `izvjestaj` interpretira se kao vrijednost parametra `id`. 
+Zbog toga aplikacija pokušava pronaći ponudu s nepostojećim identifikatorom i vraća HTTP status 404.
+
+Problem je riješen postavljanjem specifične rute prije parametrizovane rute. 
+Alternativno, problem se može riješiti promjenom putanje izvještaja u `/izvjestaj/ponude`, čime bi se izbjeglo preklapanje ruta.
