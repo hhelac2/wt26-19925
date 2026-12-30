@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Zalihe</title>
+</head>
+<body>
+    <h1>Izdavanje artikla</h1>
+    <form action="/izdaj" method="post">
+        <label>ID artikla: <input type="number" name="id" min="1" required></label>
+        <label>Količina: <input type="number" name="kolicina" min="1" step="1" required></label>
+        <button type="submit">Izdaj</button>
+    </form>
+
+    <h1>Pregled stanja</h1>
+    <form id="pregled">
+        <label>ID artikla: <input type="number" id="id" min="1" required></label>
+        <button type="submit">Prikaži</button>
+    </form>
+
+    <script>
+        document.getElementById('pregled').addEventListener('submit', function (e) {
+            e.preventDefault();
+            window.location.href = '/artikli/' + encodeURIComponent(document.getElementById('id').value);
+        });
+    </script>
+</body>
+</html>

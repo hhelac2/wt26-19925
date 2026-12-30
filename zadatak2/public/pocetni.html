@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <title>Prijave - početna verzija</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid black; padding: 8px; }
+        .skriveno { display: none; }
+    </style>
+</head>
+<body>
+    <h1>Prijave</h1>
+    <p id="poruka"></p>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th class="skriveno">Kontakt</th>
+                <th class="skriveno">Interna napomena</th>
+            </tr>
+        </thead>
+        <tbody id="prijave"></tbody>
+    </table>
+
+    <script>
+        fetch('/prijave')
+            .then(function (odgovor) {
+                if (!odgovor.ok) {
+                    throw new Error();
+                }
+                return odgovor.json();
+            })
+            .then(function (prijave) {
+                const tabela = document.getElementById('prijave');
+
+                for (const prijava of prijave) {
+                    const red = tabela.insertRow();
+                    red.insertCell().textContent = prijava.id;
+                    red.insertCell().textContent = prijava.naziv;
+
+                    for (const vrijednost of [prijava.kontakt, prijava.internaNapomena]) {
+                        const celija = red.insertCell();
+                        celija.className = 'skriveno';
+                        celija.textContent = vrijednost;
+                    }
+                }
+            })
+            .catch(function () {
+                document.getElementById('poruka').textContent = 'Prijave nije moguće učitati.';
+            });
+    </script>
+</body>
+</html>
