@@ -1,0 +1,16 @@
+{
+  "name": "wt26-19925",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "zadatak1": "node zadatak1/index.js",
+    "zadatak2": "node zadatak2/index.js",
+    "zadatak2:pocetni": "node zadatak2/pocetni.js",
+    "zadatak3": "node zadatak3/index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^6.0.1"
+  }
+}
